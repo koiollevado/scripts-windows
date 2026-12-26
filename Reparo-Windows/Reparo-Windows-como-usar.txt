@@ -1,0 +1,15 @@
+⚠️ Observações de uso
+
+
+* Ambiente recomendado: WinRE / WinPE. As operações /Image: e /offbootdir: só funcionam offline. No Windows em execução normal, essas opções falharão (retornarão erro — o que é esperado e fica registrado no log).
+
+* Codificação do arquivo: salve como ANSI (sem BOM) para evitar problemas de acento no cmd.exe.
+
+* CrystalDiskInfo local (recomendado): coloque a pasta extraída CrystalDiskInfo ao lado do .bat no pendrive. O script detecta a arquitetura (DiskInfo64.exe, DiskInfo32.exe ou DiskInfoA64.exe) e executa com /CopyExit, gerando DiskInfo.txt. https://sourceforge.net/projects/crystaldiskinfo/
+
+* Download como fallback: o link do SourceForge (CDI 9.9.3) pode falhar em WinPE sem rede; por isso o wmic é sempre executado primeiro para dar uma resposta mínima.
+
+* Log: salvo ao lado do script se gravável; caso contrário, em %TEMP%. Cada linha tem timestamp, e toda a saída (stdout/stderr) dos comandos é anexada.
+
+* bcdboot é idempotente: executá-lo em um sistema UEFI saudável não causa dano — útil
+
