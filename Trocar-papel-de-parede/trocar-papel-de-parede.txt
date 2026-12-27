@@ -1,0 +1,21 @@
+Vou reescrever o script para aplicar o papel de parede de forma confiável no Windows 10 e 11.
+
+Reescrevi o trocar_papel_parede.bat. Ele continua sendo um único arquivo .bat, mas usa o PowerShell que já vem no Windows 10 e 11. Ainda não o testei em um Windows.
+
+O que mudou
+
+O principal problema era o RUNDLL32 ... UpdatePerUserSystemParameters, que muitas vezes não atualiza o papel de parede. Agora o script usa a função própria do Windows para isso (SystemParametersInfo).
+Aceita .jpg, .jpeg, .png e .bmp, e não repete a imagem atual se houver outra.
+Nomes de arquivo com ! deixam de causar erro.
+A imagem é ajustada em "Preencher". Para mudar, altere $estilo no script.
+O resultado da última execução fica em %LOCALAPPDATA%\trocar_papel_parede.log.
+
+Como instalar
+
+Salve o arquivo em uma pasta fixa, por exemplo C:\Scripts.
+Dê dois cliques nele para testar.
+Pressione Win + R, digite shell:startup e apague a versão antiga que estiver lá.
+Nessa pasta, crie um atalho para o novo .bat.
+Nas propriedades do atalho, em Executar, escolha Minimizada, para a janela não aparecer na tela.
+
+O script roda a cada logon, o que inclui as reinicializações. Se a imagem não mudar, abra o arquivo de log e me envie a mensagem. Em computadores de empresa, uma política do administrador pode bloquear a troca do papel de parede ou a execução do PowerShell.
