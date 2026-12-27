@@ -1,0 +1,12 @@
+
+
+Como instalar
+
+Salve script  em uma pasta fixa, por exemplo C:\Scripts.
+Copie a pasta Wallpapers para C:\
+Dê dois cliques nele para testar o script trocar-papel-parede.bat.
+Pressione Win + R, digite shell:startup.
+Nessa pasta, crie um atalho para o novo .bat.
+Nas propriedades do atalho, em Executar, escolha Minimizada, para a janela não aparecer na tela.
+
+O script roda a cada logon, o que inclui as reinicializações. Se a imagem não mudar, abra o arquivo de log e me envie a mensagem. Em computadores de empresa, uma política do administrador pode bloquear a troca do papel de parede ou a execução do PowerShell.
